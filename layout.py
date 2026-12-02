@@ -38,12 +38,15 @@ BASE_LAYOUT = """
         }
         .nav-links a:hover, .nav-links a.active { background: var(--blue-soft); color: var(--blue-main); font-weight: 700; }
         .nav-links a.btn-laporkan { background: #E0F2FE; color: var(--blue-main); font-weight: 700; }
-        .nav-links a.btn-signin {
-            border: 1px solid #CBD5E1; color: var(--navy); font-weight: 700; padding: 7px 14px; margin-left: 6px; background: #FFFFFF;
+        .user-pill {
+            background: #F1F5F9; border: 1px solid #CBD5E1; color: var(--navy);
+            font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 6px; margin-left: 6px;
         }
-        .nav-links a.btn-signin:hover { border-color: var(--blue-main); color: var(--blue-main); background: var(--blue-soft); }
-        .nav-links a.btn-login { background: var(--blue-main); color: #FFFFFF; font-weight: 700; padding: 8px 16px; margin-left: 2px; }
-        .nav-links a.btn-login:hover { background: #004C99; color: #FFFFFF; }
+        .nav-links a.btn-signout {
+            background: #FEF2F2; border: 1px solid #FECACA; color: #DC2626;
+            font-weight: 700; padding: 7px 14px; margin-left: 2px;
+        }
+        .nav-links a.btn-signout:hover { background: #DC2626; color: #FFFFFF; border-color: #DC2626; }
 
         main { flex: 1; }
         .container { padding: 36px 6%; }
@@ -118,12 +121,8 @@ BASE_LAYOUT = """
         <a href="/regulasi" class="{% if active_page == 'regulasi' %}active{% endif %}">Regulasi Laporan</a>
         <a href="/berita" class="{% if active_page == 'berita' %}active{% endif %}">Berita</a>
         <a href="/tentang" class="{% if active_page == 'tentang' %}active{% endif %}">Tentang</a>
-        {% if user_login %}
-            <a href="/logout" class="btn-login" style="background:#0A2540;">{{ user_login }} (Keluar)</a>
-        {% else %}
-            <a href="/login?tab=signin" class="btn-signin {% if active_page == 'login' %}active{% endif %}">Sign In</a>
-            <a href="/login?tab=signup" class="btn-login">Sign Up</a>
-        {% endif %}
+        <span class="user-pill">{{ user_login }}</span>
+        <a href="/logout" class="btn-signout">Sign Out</a>
     </div>
 </nav>
 
